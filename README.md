@@ -4,7 +4,11 @@ Fleet Agent Regression Local is an offline regression harness for coached, multi
 
 The project uses synthetic traces only and does not call model APIs, messaging systems, customer systems, or hosted evaluators.
 
-## Capabilities
+## Decision surface
+
+Offline fleet-relative regression harness for coached multi-tenant agents.
+
+## Evaluator shape
 
 - Synthetic golden sets across automotive, home-services, and wellness-style verticals.
 - Closed local policy variants for replaying guardrail changes.
@@ -13,7 +17,7 @@ The project uses synthetic traces only and does not call model APIs, messaging s
 - Injected regression detection for discount leakage, PII exposure, escalation miss, over-refusal, and latency creep.
 - DuckDB run store with a local file lock, JSONL tool loop, static light/dark dashboard, Markdown reports, and demo pack export.
 
-## Quickstart
+## Quick path
 
 ```bash
 uv sync
@@ -24,7 +28,14 @@ uv run fleet-agent-regression dashboard
 uv run fleet-agent-regression benchmark --iterations 100
 ```
 
-## Release Gate
+## Materialized results
+
+- `outputs/summary.json` for headline metrics and gate status
+- `outputs/reports.json` for per-case results
+- `outputs/dashboard.html` for visual inspection
+- `outputs/demo-pack.zip` or `outputs/demo_pack/` for portable review
+
+## Acceptance checks
 
 ```bash
 uv run ruff check .
@@ -33,4 +44,6 @@ uv run fleet-agent-regression verify
 uv run fleet-agent-regression benchmark --iterations 100
 ```
 
-Generated data, outputs, local databases, caches, and virtual environments are ignored by git.
+## Repo boundary
+
+`Fleet Agent Regression Local` is built for local reproduction: deterministic inputs enter the run, deterministic evidence comes out, and private data stays outside the repo.
